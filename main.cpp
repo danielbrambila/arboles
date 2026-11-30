@@ -47,14 +47,14 @@ Formula parsearEspanol(string texto) {
     texto = limpiarTexto(texto);
     string kwFound;
 
-    // 1. Bicondicional ("si y solo si", "equivale a")
+   
     vector<string> sinonimosIff = { " si y solo si ", " equivale a " };
     size_t posIff = buscarPalabraClave(texto, sinonimosIff, kwFound);
     if (posIff != string::npos) {
         return { BICONDICIONAL, ' ', { parsearEspanol(texto.substr(0, posIff)), parsearEspanol(texto.substr(posIff + kwFound.length())) } };
     }
 
-    // 2. Condicional ("si...", "cuando...", "entonces", "implica que")
+    // Condicional ("si...", "cuando...", "entonces", "implica que"
     if (texto.rfind("si ", 0) == 0 || texto.rfind("cuando ", 0) == 0) {
         size_t inicioCond = (texto.rfind("si ", 0) == 0) ? 3 : 7;
         vector<string> separadoresEntonces = { " entonces ", ", entonces ", " implica que ", ", " };
@@ -74,14 +74,14 @@ Formula parsearEspanol(string texto) {
         return { O, ' ', { parsearEspanol(texto.substr(0, posOr)), parsearEspanol(texto.substr(posOr + kwFound.length())) } };
     }
 
-    // 4. Conjunción ("y", "además", "también", "pero")
+    // Conjunción ("y", "además", "también", "pero")
     vector<string> sinonimosAnd = { " y ", " además ", " también ", " pero " };
     size_t posAnd = buscarPalabraClave(texto, sinonimosAnd, kwFound);
     if (posAnd != string::npos) {
         return { Y, ' ', { parsearEspanol(texto.substr(0, posAnd)), parsearEspanol(texto.substr(posAnd + kwFound.length())) } };
     }
 
-    // 5. Negaciones prefijas ("es falso que", "no es verdad que", "no ")
+    // Negaciones prefijas ("es falso que", "no es verdad que", "no ")
     vector<string> prefijosNo = { "es falso que ", "no es verdad que ", "no " };
     for (const auto& prefijo : prefijosNo) {
         if (texto.rfind(prefijo, 0) == 0) {
@@ -115,7 +115,7 @@ string aStringFormula(const Formula& f) {
 }
 
 
-// MOTOR DE TABLEAUX SEMÁNTICOS
+
 
 
 bool esLiteral(const Formula& f) {
@@ -123,7 +123,7 @@ bool esLiteral(const Formula& f) {
 }
 
 bool resolverTableau(vector<Formula> formulas, string prefijo = "") {
-    // 1. Verificación de Contradicción
+    
     for (const auto& f1 : formulas) {
         for (const auto& f2 : formulas) {
             if (f1.tipo == ATOMO && f2.tipo == NO && f2.sub[0].tipo == ATOMO) {
@@ -135,7 +135,7 @@ bool resolverTableau(vector<Formula> formulas, string prefijo = "") {
         }
     }
 
-    // 2. Buscar fórmula no atómica
+ 
     int idx = -1;
     for (size_t i = 0; i < formulas.size(); ++i) {
         if (!esLiteral(formulas[i])) {
@@ -199,7 +199,7 @@ int main() {
     setlocale(LC_ALL, "spanish");
 
     cout << "===============================================================\n";
-    cout << "   ANALIZADOR DE TABLEAUX SEMÁNTICOS (PROYECTO ARBOLES)\n";
+    cout << "   BIENVENIDO AL ANALIZADOR DE TABLEAUX SEMÁNTICOS DE DANIEL BRAMBILA\n";
     cout << "===============================================================\n\n";
 
     int numReglas = 0;
@@ -236,13 +236,13 @@ int main() {
     }
 
     cout << "\n===============================================================\n";
-    cout << " 3. ÁRBOL SEMÁNTICO (TABLEAU)\n";
+    cout << " 3. ÁRBOL SEMÁNTICO (TABLEAUX)\n";
     cout << "===============================================================\n\n";
     
     bool esSatisfacible = resolverTableau(baseConocimiento);
 
     cout << "\n===============================================================\n";
-    cout << " 4. RESULTADO FINAL\n";
+    cout << " 4. EL RESULTADO FINAL ES \a\n";
     cout << "===============================================================\n";
     if (esSatisfacible) {
         cout << " RESULTADO: La Base de Conocimiento es SATISFACIBLE.\n";
